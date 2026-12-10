@@ -1,10 +1,14 @@
-/* Faithful web presentation of Resume-Daniel.Yang.docx
-   Original Word specs:
-   - Page size: A4 (210mm x 297mm), margins: 10mm (566 twips)
-   - Font: Georgia, #000000 on #ffffff
-   - Sizes: H1 23pt, H2 17pt, H3 13pt, Body 11pt
-   - Line spacing: 1.15x Word (~1.38 CSS line-height)
-*/
+/* Structured A4 web & print presentation of Daniel Yang's Resume */
+
+:root {
+  --font-primary: Georgia, "Times New Roman", serif;
+  --color-accent: #1b365d;
+  --color-accent-rule: #c5d0de;
+  --color-ink-strong: #111827;
+  --color-ink: #1f2429;
+  --color-muted: #52606d;
+  --color-bg: #eef1f5;
+}
 
 *,
 *::before,
@@ -20,10 +24,10 @@ html {
 body {
   margin: 0;
   padding: 28px 16px;
-  background-color: #f2f2f2;
-  color: #000000;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 11pt;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-primary);
+  font-size: 10pt;
   line-height: 1.38;
 }
 
@@ -31,48 +35,45 @@ body {
   width: 210mm;
   max-width: 100%;
   margin: 0 auto;
-  padding: 10mm;
+  padding: 12mm 14mm;
   background-color: #ffffff;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 12px rgba(27, 54, 93, 0.08);
 }
 
-/* Headings */
+/* Header */
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 9pt;
+  border-bottom: 1.5pt solid var(--color-accent);
+}
+
 h1.name {
-  margin: 0 0 6pt 0;
-  padding-top: 6pt;
-  font-size: 23pt;
+  margin: 0;
+  font-size: 22pt;
   font-weight: 700;
-  line-height: 1.15;
-  color: #000000;
-}
-
-h2 {
-  margin: 18pt 0 4pt 0;
-  font-size: 17pt;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #000000;
-}
-
-h3 {
-  margin: 14pt 0 4pt 0;
-  font-size: 13pt;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #000000;
-}
-
-/* Paragraphs */
-p {
-  margin: 10pt 0;
-}
-
-.headline {
-  margin: 10pt 0;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: var(--color-accent);
+  white-space: nowrap;
 }
 
 .contact {
-  margin: 10pt 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5pt;
+  margin: 0;
+  font-size: 9.2pt;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+.contact .sep {
+  color: var(--color-accent-rule);
 }
 
 .contact a {
@@ -81,15 +82,167 @@ p {
 }
 
 .contact a:hover {
+  color: var(--color-accent);
   text-decoration: underline;
 }
 
-.role-line {
-  margin: 8pt 0;
+/* Sections */
+.doc-section {
+  margin-top: 13pt;
 }
 
-.doc-section:last-child p:last-child {
-  margin-bottom: 0;
+h2 {
+  margin: 0 0 7pt 0;
+  padding-bottom: 3pt;
+  font-size: 10.2pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  color: var(--color-accent);
+  border-bottom: 0.75pt solid var(--color-accent-rule);
+}
+
+p {
+  margin: 0;
+}
+
+.summary-text {
+  color: var(--color-ink);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Experience Entries */
+.entry + .entry {
+  margin-top: 9.5pt;
+}
+
+.entry-header,
+.role-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 10.6pt;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-ink-strong);
+}
+
+.role-block {
+  margin-top: 1.5pt;
+}
+
+.role-group {
+  margin-top: 3pt;
+  padding-left: 9pt;
+  border-left: 1.5pt solid var(--color-accent-rule);
+}
+
+.role-group .role-block:first-child {
+  margin-top: 0;
+}
+
+.role-block + .role-block {
+  margin-top: 6.5pt;
+}
+
+.role {
+  font-size: 9.8pt;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.meta {
+  font-size: 9pt;
+  color: var(--color-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.role-block p {
+  margin-top: 2.5pt;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Collapsible Short-Term Engagements */
+.short-tenures {
+  margin-top: 10pt;
+}
+
+.short-tenures > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5pt;
+  list-style: none;
+  font-size: 9pt;
+  font-style: italic;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.short-tenures > summary::-webkit-details-marker {
+  display: none;
+}
+
+.short-tenures > summary::before {
+  content: "▸";
+  font-style: normal;
+  font-size: 8.5pt;
+  color: var(--color-accent);
+  transition: transform 0.15s ease;
+}
+
+.short-tenures[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.short-tenures > summary:hover {
+  color: var(--color-accent);
+}
+
+.short-tenures-body {
+  margin-top: 7pt;
+  padding-left: 10pt;
+  border-left: 1.5pt solid var(--color-accent-rule);
+}
+
+.short-tenures-body .entry + .entry {
+  margin-top: 7.5pt;
+}
+
+/* Education & Certifications */
+.edu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.edu-item + .edu-item {
+  margin-top: 4pt;
+}
+
+.edu-main {
+  color: var(--color-ink);
+}
+
+.edu-main strong {
+  color: var(--color-ink-strong);
 }
 
 /* Responsive adjustment for smaller viewports */
@@ -103,18 +256,58 @@ p {
     padding: 20px 18px;
     box-shadow: none;
   }
+
+  .doc-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .contact {
+    justify-content: flex-start;
+  }
+
+  .entry-header,
+  .role-line,
+  .edu-item {
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .meta {
+    white-space: normal;
+  }
+
+  .summary-text,
+  .role-block p {
+    text-align: left;
+    hyphens: none;
+  }
 }
 
-/* Exact A4 Print Layout matching the original .docx */
+/* Clean A4 Print Layout */
 @page {
   size: A4;
-  margin: 10mm;
+  margin: 12mm 14mm;
 }
 
 @media print {
   body {
     padding: 0;
     background-color: #ffffff;
+  }
+
+  .short-tenures:not([open]) {
+    display: none;
+  }
+
+  .short-tenures[open] > summary::before {
+    display: none;
+  }
+
+  .short-tenures[open] > summary {
+    font-weight: 700;
+    color: var(--color-accent);
   }
 
   .page {
@@ -130,12 +323,15 @@ p {
   }
 
   h2,
-  h3 {
+  .entry-header,
+  .role-line {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  .entry {
+  .entry,
+  .role-block,
+  .edu-item {
     break-inside: avoid;
     page-break-inside: avoid;
   }
